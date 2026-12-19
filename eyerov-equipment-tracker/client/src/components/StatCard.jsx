@@ -45,33 +45,35 @@ export const StatCard = ({
     <Wrapper
       type={onClick ? 'button' : undefined}
       onClick={onClick}
-      className={`group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border bg-white text-left shadow-card transition-all duration-200 ${
+      className={`group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border bg-white/95 text-left shadow-card backdrop-blur-sm transition-all duration-200 ${
         active
-          ? 'border-brand-500 ring-2 ring-brand-500/15 shadow-card-hover'
-          : 'border-slate-200/80 hover:border-slate-300 hover:shadow-card-hover'
+          ? 'border-[#1A58C9] ring-2 ring-[#1A58C9]/15 shadow-card-hover'
+          : 'border-blue-100/80 hover:border-blue-200 hover:shadow-card-hover'
       } ${onClick ? 'cursor-pointer' : ''}`}
     >
-      <div className="flex items-start justify-between px-5 pt-4">
+      <div className="flex items-start justify-between gap-2 px-3.5 pt-3.5 sm:px-5 sm:pt-4">
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-slate-500 sm:text-[11px]">
             {title}
           </p>
-          <p className="mt-1.5 text-[32px] font-bold leading-none tracking-tight text-slate-900 tabular-nums">
+          <p className="mt-1.5 text-2xl font-bold leading-none tracking-tight text-slate-900 tabular-nums sm:text-[32px]">
             {value}
           </p>
           {subtitle && (
-            <p className="mt-2 text-xs text-slate-500">{subtitle}</p>
+            <p className="mt-1.5 line-clamp-1 text-[11px] text-slate-500 sm:mt-2 sm:text-xs">
+              {subtitle}
+            </p>
           )}
         </div>
         <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${accentClass}`}
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 sm:h-10 sm:w-10 ${accentClass}`}
         >
-          <Icon className="h-5 w-5" />
+          <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
         </div>
       </div>
 
       {/* Subtle sparkline area */}
-      <div className="mt-2 h-10 w-full">
+      <div className="mt-1.5 h-8 w-full sm:mt-2 sm:h-10">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           preserveAspectRatio="none"

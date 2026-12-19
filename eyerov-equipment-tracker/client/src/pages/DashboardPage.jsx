@@ -93,7 +93,6 @@ export const DashboardPage = ({ view = 'dashboard' }) => {
   });
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
-  const [updatingStatusId, setUpdatingStatusId] = useState(null);
 
   const hasActiveFilters =
     Boolean(searchQuery.trim()) || typeFilter !== 'All' || statusFilter !== 'All';
@@ -165,18 +164,6 @@ export const DashboardPage = ({ view = 'dashboard' }) => {
     }
   };
 
-  const handleQuickStatusChange = async (item, nextStatus) => {
-    if (!nextStatus || nextStatus === item.status) return;
-    setUpdatingStatusId(item._id);
-    try {
-      await updateEquipment(item._id, { status: nextStatus });
-    } catch (err) {
-      toast.error(getErrorMessage(err, 'Failed to update equipment status.'));
-    } finally {
-      setUpdatingStatusId(null);
-    }
-  };
-
   const handleConfirmDelete = async () => {
     if (!deleteTarget) return;
     setDeleting(true);
@@ -229,7 +216,7 @@ export const DashboardPage = ({ view = 'dashboard' }) => {
           {/* Row 1: KPI Statistics Cards with Sparklines (always from complete MongoDB dataset) */}
           <section
             aria-label="Equipment statistics"
-            className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+            className="mb-4 grid grid-cols-2 gap-3 sm:mb-5 sm:gap-4 xl:grid-cols-4"
           >
             <StatCard
               id="total"
@@ -237,8 +224,8 @@ export const DashboardPage = ({ view = 'dashboard' }) => {
               value={stats.total}
               subtitle="All records in database"
               icon={Boxes}
-              accentClass="bg-blue-50 text-blue-600"
-              strokeColor="#3B82F6"
+              accentClass="bg-blue-50 text-[#1146A6] ring-1 ring-blue-100"
+              strokeColor="#1A58C9"
               sparkData={sparklines.total}
               active={statusFilter === 'All'}
               onClick={() => setStatusFilter('All')}
@@ -249,7 +236,7 @@ export const DashboardPage = ({ view = 'dashboard' }) => {
               value={stats.available}
               subtitle="Ready for deployment"
               icon={CheckCircle2}
-              accentClass="bg-emerald-50 text-emerald-600"
+              accentClass="bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100"
               strokeColor="#10B981"
               sparkData={sparklines.available}
               active={statusFilter === 'Available'}
@@ -261,8 +248,8 @@ export const DashboardPage = ({ view = 'dashboard' }) => {
               value={stats.inUse}
               subtitle="Active field operations"
               icon={Navigation}
-              accentClass="bg-indigo-50 text-blue-600"
-              strokeColor="#2563EB"
+              accentClass="bg-indigo-50 text-[#1146A6] ring-1 ring-indigo-100"
+              strokeColor="#1146A6"
               sparkData={sparklines.inUse}
               active={statusFilter === 'In Use'}
               onClick={() => setStatusFilter('In Use')}
@@ -273,7 +260,7 @@ export const DashboardPage = ({ view = 'dashboard' }) => {
               value={stats.maintenance}
               subtitle="Scheduled inspection / repair"
               icon={Wrench}
-              accentClass="bg-amber-50 text-amber-600"
+              accentClass="bg-amber-50 text-amber-600 ring-1 ring-amber-100"
               strokeColor="#F59E0B"
               sparkData={sparklines.maintenance}
               active={statusFilter === 'Maintenance'}
@@ -319,7 +306,7 @@ export const DashboardPage = ({ view = 'dashboard' }) => {
       )}
 
       {/* Row 3: Unified Equipment Table Card */}
-      <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+      <section className="overflow-hidden rounded-2xl border border-blue-100/80 bg-white/95 shadow-card backdrop-blur-sm">
         <FilterBar
           tableTitle={tableHeading}
           searchQuery={searchQuery}
@@ -351,11 +338,9 @@ export const DashboardPage = ({ view = 'dashboard' }) => {
             page={safePage}
             pageSize={PAGE_SIZE}
             highlightedRows={highlightedRows}
-            updatingStatusId={updatingStatusId}
             onPageChange={setPage}
             onEdit={openEditModal}
             onDelete={setDeleteTarget}
-            onQuickStatusChange={handleQuickStatusChange}
           />
         )}
       </section>

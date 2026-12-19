@@ -20,8 +20,8 @@ export const FleetDonutCard = ({ stats, activeStatus, onSelectStatus }) => {
       status: 'In Use',
       label: 'In Use',
       count: inUse,
-      color: '#2563EB',
-      dotClass: 'bg-blue-600',
+      color: '#1A58C9',
+      dotClass: 'bg-[#1A58C9]',
     },
     {
       status: 'Maintenance',
@@ -48,7 +48,7 @@ export const FleetDonutCard = ({ stats, activeStatus, onSelectStatus }) => {
   };
 
   return (
-    <div className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+    <div className="flex flex-col rounded-2xl border border-blue-100/80 bg-white/95 p-5 shadow-card backdrop-blur-sm">
       <h2 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
         Fleet Status Distribution
       </h2>

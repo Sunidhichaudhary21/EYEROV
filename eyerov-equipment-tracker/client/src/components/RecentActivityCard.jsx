@@ -24,7 +24,7 @@ export const RecentActivityCard = ({ items = [] }) => {
   const visible = items.slice(0, 4);
 
   return (
-    <div className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+    <div className="flex flex-col rounded-2xl border border-blue-100/80 bg-white/95 p-5 shadow-card backdrop-blur-sm">
       <div className="flex items-center justify-between">
         <h2 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
           Recent Activity

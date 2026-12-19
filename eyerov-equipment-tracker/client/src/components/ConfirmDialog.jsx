@@ -32,7 +32,7 @@ export const ConfirmDialog = ({
         if (e.target === e.currentTarget && !loading) onCancel();
       }}
     >
-      <div className="animate-scale-in w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl">
+      <div className="animate-scale-in w-full max-w-md rounded-2xl border border-blue-100 bg-white p-6 shadow-[0_24px_60px_-20px_rgba(30,64,175,0.28)]">
         <div className="flex items-start gap-4">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-rose-100 bg-rose-50 text-rose-600">
             <AlertTriangle className="h-5 w-5" />
@@ -59,12 +59,12 @@ export const ConfirmDialog = ({
           </button>
         </div>
 
-        <div className="mt-6 flex items-center justify-end gap-2.5">
+        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-2.5">
           <button
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-[#EEF4FE] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:py-2"
           >
             {cancelLabel}
           </button>
@@ -72,7 +72,7 @@ export const ConfirmDialog = ({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:py-2"
           >
             {loading && (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />

@@ -34,12 +34,12 @@ export const EquipmentByTypeCard = ({
   };
 
   return (
-    <div className="flex flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+    <div className="flex flex-col rounded-2xl border border-blue-100/80 bg-white/95 p-5 shadow-card backdrop-blur-sm">
       <div className="flex items-center justify-between">
         <h2 className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
           Equipment by Type
         </h2>
-        <span className="rounded-lg border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-500">
+        <span className="rounded-lg border border-blue-100 bg-[#F5F8FE] px-2 py-0.5 text-[11px] font-medium text-[#1146A6]">
           {equipment.length} total
         </span>
       </div>
@@ -82,13 +82,13 @@ export const EquipmentByTypeCard = ({
                   {row.type}
                 </span>
 
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#EEF4FE]">
                   <div
                     style={{ width: `${widthPct}%` }}
                     className={`h-full rounded-full transition-all duration-500 ease-out ${
                       isSelected
-                        ? 'bg-brand-700'
-                        : 'bg-brand-500 group-hover:bg-brand-600'
+                        ? 'bg-[#0E3B8D]'
+                        : 'bg-gradient-to-r from-[#1146A6] to-[#1A58C9] group-hover:from-[#0E3B8D] group-hover:to-[#154BB0]'
                     }`}
                   />
                 </div>

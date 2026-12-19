@@ -153,8 +153,8 @@ export const EquipmentModal = ({
         if (e.target === e.currentTarget && !submitting) onClose();
       }}
     >
-      <div className="animate-scale-in max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-4">
+      <div className="animate-scale-in max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-blue-100 bg-white shadow-[0_24px_60px_-20px_rgba(30,64,175,0.28)]">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-blue-100/70 bg-white px-6 py-4">
           <div>
             <h2
               id="equipment-modal-title"
@@ -410,19 +410,19 @@ export const EquipmentModal = ({
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex flex-col-reverse gap-2 border-t border-blue-100/70 pt-4 sm:flex-row sm:items-center sm:justify-end sm:gap-2.5">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-[#EEF4FE] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting || processingImage}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1146A6] to-[#1A58C9] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-blue-800/20 transition hover:from-[#0E3B8D] hover:to-[#154BB0] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               {submitting && (
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />

@@ -41,43 +41,45 @@ export const Sidebar = ({ isOpen, onClose, onLogout }) => {
       label: 'Available',
       icon: CheckCircle2,
       count: stats.available,
-      badgeClass: 'bg-emerald-500 text-white',
+      badgeClass: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80',
     },
     {
       to: '/equipment/in-use',
       label: 'In Use',
       icon: Navigation,
       count: stats.inUse,
-      badgeClass: 'bg-blue-500 text-white',
+      badgeClass: 'bg-blue-50 text-blue-700 ring-1 ring-blue-200/80',
     },
     {
       to: '/equipment/maintenance',
       label: 'Maintenance',
       icon: Wrench,
       count: stats.maintenance,
-      badgeClass: 'bg-amber-500 text-white',
+      badgeClass: 'bg-amber-50 text-amber-700 ring-1 ring-amber-200/80',
     },
   ];
 
   const renderContent = () => (
-    <div className="flex h-full flex-col bg-navy-900 text-slate-200">
+    <div className="flex h-full flex-col border-r border-blue-100/90 bg-white/90 text-slate-700 backdrop-blur-md shadow-[4px_0_24px_-16px_rgba(30,64,175,0.12)]">
       {/* Brand header */}
-      <div className="flex h-[72px] items-center justify-between px-5">
+      <div className="flex h-[72px] items-center justify-between border-b border-blue-100/70 px-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/20 text-blue-300 ring-1 ring-blue-400/25">
-            <Anchor className="h-5 w-5" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#1B57C6] to-[#1140A0] text-white shadow-md shadow-blue-900/15">
+            <Anchor className="h-[18px] w-[18px]" />
           </div>
           <div className="leading-tight">
-            <p className="text-[15px] font-bold tracking-wide text-white">EyeROV</p>
-            <p className="text-[11px] font-medium text-slate-400">
-              Equipment Tracker
+            <p className="text-[15px] font-bold tracking-tight text-slate-900">
+              EyeROV
+            </p>
+            <p className="text-[11px] font-medium text-slate-500">
+              Marine Robotics Fleet
             </p>
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-white lg:hidden"
+          className="rounded-lg p-1.5 text-slate-400 transition hover:bg-ice-200 hover:text-slate-700 lg:hidden"
           aria-label="Close navigation menu"
         >
           <X className="h-5 w-5" />
@@ -85,8 +87,11 @@ export const Sidebar = ({ isOpen, onClose, onLogout }) => {
       </div>
 
       {/* Navigation links */}
-      <nav className="flex-1 space-y-1.5 overflow-y-auto px-3 py-3" aria-label="Sidebar">
-        <p className="mb-2.5 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+      <nav
+        className="flex-1 space-y-1.5 overflow-y-auto px-3 py-5"
+        aria-label="Sidebar"
+      >
+        <p className="mb-2.5 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
           Menu
         </p>
 
@@ -99,8 +104,8 @@ export const Sidebar = ({ isOpen, onClose, onLogout }) => {
             className={({ isActive }) =>
               `group flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
                 isActive
-                  ? 'bg-gradient-to-r from-brand-600 to-brand-500 text-white shadow-md shadow-blue-950/50'
-                  : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+                  ? 'bg-gradient-to-r from-[#1146A6] to-[#1A58C9] text-white shadow-md shadow-blue-800/20'
+                  : 'text-slate-600 hover:bg-[#EEF4FE] hover:text-[#1146A6]'
               }`
             }
           >
@@ -111,17 +116,15 @@ export const Sidebar = ({ isOpen, onClose, onLogout }) => {
                     className={`h-[18px] w-[18px] transition-colors ${
                       isActive
                         ? 'text-white'
-                        : 'text-slate-400 group-hover:text-slate-200'
+                        : 'text-slate-400 group-hover:text-[#1146A6]'
                     }`}
                   />
                   <span>{label}</span>
                 </span>
                 {typeof count === 'number' && (
                   <span
-                    className={`min-w-[22px] rounded-full px-2 py-0.5 text-center text-[11px] font-bold tabular-nums leading-4 ${
-                      isActive
-                        ? 'bg-white/20 text-white'
-                        : badgeClass || 'bg-white/10 text-slate-200'
+                    className={`min-w-[22px] rounded-full px-2 py-0.5 text-center text-[11px] font-bold leading-4 tabular-nums ${
+                      isActive ? 'bg-white/20 text-white' : badgeClass
                     }`}
                   >
                     {count}
@@ -134,17 +137,17 @@ export const Sidebar = ({ isOpen, onClose, onLogout }) => {
       </nav>
 
       {/* Bottom Profile + Logout */}
-      <div className="border-t border-white/[0.08] px-3 pb-4 pt-3">
-        <div className="mb-2 flex items-center gap-3 rounded-xl px-2.5 py-2">
-          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy-700 text-xs font-bold text-white ring-1 ring-white/15">
+      <div className="border-t border-blue-100/80 px-3 pb-4 pt-3">
+        <div className="mb-2 flex items-center gap-3 rounded-xl border border-blue-100/70 bg-[#F5F8FE] px-2.5 py-2">
+          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1B57C6] to-[#1140A0] text-xs font-bold text-white shadow-sm">
             {getInitials(user?.name)}
-            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-navy-900 bg-emerald-400" />
+            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#F5F8FE] bg-emerald-500" />
           </div>
           <div className="min-w-0 flex-1 leading-tight">
-            <p className="truncate text-[13px] font-semibold text-white">
+            <p className="truncate text-[13px] font-semibold text-slate-900">
               {user?.name || 'EyeROV Admin'}
             </p>
-            <p className="truncate text-[11px] text-slate-400">
+            <p className="truncate text-[11px] text-slate-500">
               {user?.email || ''}
             </p>
           </div>
@@ -153,7 +156,7 @@ export const Sidebar = ({ isOpen, onClose, onLogout }) => {
         <button
           type="button"
           onClick={onLogout}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-rose-500/15 hover:text-rose-200"
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-rose-50 hover:text-rose-600"
         >
           <LogOut className="h-[17px] w-[17px] text-slate-400" />
           <span>Logout</span>
@@ -165,18 +168,22 @@ export const Sidebar = ({ isOpen, onClose, onLogout }) => {
   return (
     <>
       {/* Desktop persistent sidebar */}
-      <aside className="hidden w-[240px] shrink-0 lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block">
+      <aside className="hidden w-[244px] shrink-0 lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block">
         {renderContent()}
       </aside>
 
       {/* Mobile slide-over drawer */}
       {isOpen && (
-        <div className="fixed inset-0 z-40 flex lg:hidden" role="dialog" aria-modal="true">
+        <div
+          className="fixed inset-0 z-40 flex lg:hidden"
+          role="dialog"
+          aria-modal="true"
+        >
           <div
-            className="animate-fade-in fixed inset-0 bg-slate-900/60 backdrop-blur-[2px]"
+            className="animate-fade-in fixed inset-0 bg-slate-900/35 backdrop-blur-[2px]"
             onClick={onClose}
           />
-          <aside className="relative z-50 w-[240px] max-w-[80vw] shadow-2xl">
+          <aside className="relative z-50 w-[244px] max-w-[82vw] shadow-2xl">
             {renderContent()}
           </aside>
         </div>

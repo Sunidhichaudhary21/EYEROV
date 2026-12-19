@@ -56,18 +56,18 @@ export const Navbar = ({
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between gap-4 border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur sm:px-6 lg:px-7">
+    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-2.5 border-b border-blue-100/80 bg-white/85 px-3.5 backdrop-blur-md sm:h-[72px] sm:gap-4 sm:px-6 lg:px-7">
       {/* Left: Mobile menu button + Title */}
-      <div className="flex min-w-0 items-center gap-3">
+      <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={onOpenSidebar}
-          className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-50 lg:hidden"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-white text-slate-600 transition hover:bg-[#EEF4FE] hover:text-[#1146A6] lg:hidden"
           aria-label="Open navigation menu"
         >
           <Menu className="h-5 w-5" />
         </button>
-        <h1 className="truncate text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+        <h1 className="truncate text-base font-bold tracking-tight text-slate-900 sm:text-xl">
           {title}
         </h1>
       </div>
@@ -83,7 +83,7 @@ export const Navbar = ({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search equipment by name, type..."
             aria-label="Global search equipment"
-            className="w-full rounded-xl border border-slate-200/90 bg-slate-50/90 py-2.5 pl-10 pr-20 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/15"
+            className="w-full rounded-xl border border-blue-100/90 bg-[#F8FAFD] py-2.5 pl-10 pr-20 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#1A58C9] focus:bg-white focus:ring-2 focus:ring-[#1A58C9]/15"
           />
           {searchQuery ? (
             <button
@@ -95,7 +95,7 @@ export const Navbar = ({
               <X className="h-3.5 w-3.5" />
             </button>
           ) : (
-            <kbd className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-400 shadow-sm">
+            <kbd className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md border border-blue-100 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-400 shadow-sm">
               Ctrl + K
             </kbd>
           )}
@@ -108,20 +108,20 @@ export const Navbar = ({
           <button
             type="button"
             onClick={handleToggleBell}
-            className="relative flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+            className="relative flex h-9 w-9 items-center justify-center rounded-xl text-slate-500 transition hover:bg-[#EEF4FE] hover:text-[#1146A6]"
             aria-label="Recent live notifications"
             title="Live activity updates"
           >
             <Bell className="h-[19px] w-[19px]" />
             {unreadActivityCount > 0 && (
-              <span className="absolute right-1 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-brand-600 px-1 text-[10px] font-bold text-white ring-2 ring-white">
+              <span className="absolute right-1 top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#1146A6] px-1 text-[10px] font-bold text-white ring-2 ring-white">
                 {unreadActivityCount}
               </span>
             )}
           </button>
 
           {bellOpen && (
-            <div className="animate-scale-in absolute right-0 mt-2 w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
+            <div className="animate-scale-in fixed inset-x-3 top-[68px] z-30 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_18px_50px_-15px_rgba(30,64,175,0.22)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80">
               <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                   Live Notifications

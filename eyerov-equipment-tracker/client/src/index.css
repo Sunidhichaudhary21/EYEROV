@@ -11,7 +11,8 @@
 
   body {
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    background-color: #f4f6f9;
+    background: linear-gradient(180deg, #f5f8fe 0%, #eef4fe 55%, #e6effc 100%);
+    background-attachment: fixed;
     color: #0f172a;
   }
 }

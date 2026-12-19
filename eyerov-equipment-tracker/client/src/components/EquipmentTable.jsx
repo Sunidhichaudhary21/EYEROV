@@ -5,7 +5,6 @@ import {
   Box,
   Cable,
   Camera,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Cpu,
@@ -16,64 +15,63 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
-import { EQUIPMENT_STATUSES, STATUS_CONFIG } from '../utils/constants';
 import { formatDateTime, formatRelativeTime } from '../utils/formatDate';
 import { StatusBadge } from './StatusBadge';
 
 const TYPE_STYLE_MAP = {
   rov: {
     Icon: Anchor,
-    thumb: 'bg-slate-900 text-blue-300',
-    pill: 'bg-blue-50 text-blue-700 border-blue-100',
+    thumb: 'bg-gradient-to-br from-[#1B57C6] to-[#1140A0] text-white',
+    pill: 'bg-blue-50 text-[#1146A6] border-blue-100',
   },
   camera: {
     Icon: Camera,
-    thumb: 'bg-slate-900 text-sky-300',
+    thumb: 'bg-sky-50 text-sky-600 ring-1 ring-sky-200/80',
     pill: 'bg-sky-50 text-sky-700 border-sky-100',
   },
   sonar: {
     Icon: Radar,
-    thumb: 'bg-slate-900 text-emerald-300',
+    thumb: 'bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/80',
     pill: 'bg-emerald-50 text-emerald-700 border-emerald-100',
   },
   sensor: {
     Icon: Radar,
-    thumb: 'bg-slate-900 text-teal-300',
+    thumb: 'bg-teal-50 text-teal-600 ring-1 ring-teal-200/80',
     pill: 'bg-teal-50 text-teal-700 border-teal-100',
   },
   tether: {
     Icon: Cable,
-    thumb: 'bg-slate-900 text-indigo-300',
+    thumb: 'bg-indigo-50 text-indigo-600 ring-1 ring-indigo-200/80',
     pill: 'bg-indigo-50 text-indigo-700 border-indigo-100',
   },
   manipulator: {
     Icon: Wrench,
-    thumb: 'bg-slate-900 text-violet-300',
+    thumb: 'bg-violet-50 text-violet-600 ring-1 ring-violet-200/80',
     pill: 'bg-violet-50 text-violet-700 border-violet-100',
   },
   motor: {
     Icon: Cpu,
-    thumb: 'bg-slate-900 text-blue-300',
+    thumb: 'bg-blue-50 text-[#1146A6] ring-1 ring-blue-200/80',
     pill: 'bg-indigo-50 text-indigo-700 border-indigo-100',
   },
   controller: {
     Icon: Cpu,
-    thumb: 'bg-slate-900 text-amber-300',
+    thumb: 'bg-amber-50 text-amber-600 ring-1 ring-amber-200/80',
     pill: 'bg-amber-50 text-amber-700 border-amber-100',
   },
   lighting: {
     Icon: Sun,
-    thumb: 'bg-slate-900 text-yellow-300',
+    thumb: 'bg-yellow-50 text-amber-600 ring-1 ring-amber-200/80',
     pill: 'bg-amber-50 text-amber-700 border-amber-100',
   },
   battery: {
     Icon: BatteryCharging,
-    thumb: 'bg-slate-900 text-rose-300',
+    thumb: 'bg-rose-50 text-rose-600 ring-1 ring-rose-200/80',
     pill: 'bg-rose-50 text-rose-700 border-rose-100',
   },
   'power supply': {
     Icon: BatteryCharging,
-    thumb: 'bg-slate-900 text-orange-300',
+    thumb: 'bg-orange-50 text-orange-600 ring-1 ring-orange-200/80',
     pill: 'bg-orange-50 text-orange-700 border-orange-100',
   },
 };
@@ -88,8 +86,8 @@ const getTypeVisual = (type = '') => {
 
   return {
     Icon: Box,
-    thumb: 'bg-slate-800 text-slate-200',
-    pill: 'bg-slate-100 text-slate-700 border-slate-200',
+    thumb: 'bg-blue-50 text-[#1146A6] ring-1 ring-blue-200/80',
+    pill: 'bg-[#F5F8FE] text-slate-700 border-blue-100',
   };
 };
 
@@ -148,11 +146,9 @@ export const EquipmentTable = ({
   page = 1,
   pageSize = 6,
   highlightedRows = {},
-  updatingStatusId,
   onPageChange,
   onEdit,
   onDelete,
-  onQuickStatusChange,
 }) => {
   const [previewItem, setPreviewItem] = useState(null);
   const totalPages = Math.max(1, Math.ceil(totalFilteredCount / pageSize));
@@ -162,10 +158,110 @@ export const EquipmentTable = ({
 
   return (
     <div>
-      <div className="w-full overflow-x-auto">
+      {/* Mobile Card List (phones & small tablets) */}
+      <div className="divide-y divide-blue-100/70 md:hidden">
+        {items.map((item) => {
+          const visual = getTypeVisual(item.type);
+          const highlight = highlightedRows[item._id];
+          const cardKey = highlight
+            ? `m-${item._id}-${highlight.ts}`
+            : `m-${item._id}`;
+          const flashClass =
+            highlight?.type === 'created'
+              ? 'animate-row-flash-created'
+              : highlight?.type === 'updated'
+              ? 'animate-row-flash-updated'
+              : '';
+
+          return (
+            <div key={cardKey} className={`p-4 ${flashClass}`}>
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <EquipmentThumbnail
+                    item={item}
+                    visual={visual}
+                    onPreview={setPreviewItem}
+                  />
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <p className="truncate text-sm font-semibold text-slate-900">
+                        {item.name}
+                      </p>
+                      {highlight && (
+                        <span
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+                            highlight.type === 'created'
+                              ? 'bg-emerald-100 text-emerald-700'
+                              : 'bg-sky-100 text-sky-700'
+                          }`}
+                        >
+                          <span
+                            className={`h-1.5 w-1.5 animate-pulse rounded-full ${
+                              highlight.type === 'created'
+                                ? 'bg-emerald-500'
+                                : 'bg-sky-500'
+                            }`}
+                          />
+                          {highlight.type === 'created' ? 'New' : 'Live'}
+                        </span>
+                      )}
+                    </div>
+                    <span
+                      className={`mt-1 inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium ${visual.pill}`}
+                    >
+                      {item.type}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="shrink-0">
+                  <StatusBadge status={item.status} />
+                </div>
+              </div>
+
+              <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-[#F5F8FE] px-3 py-2 text-[11px]">
+                <div>
+                  <p className="font-medium text-slate-400">Created</p>
+                  <p className="mt-0.5 font-medium text-slate-700">
+                    {formatDateTime(item.createdAt)}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-medium text-slate-400">Updated</p>
+                  <p className="mt-0.5 font-medium text-slate-700">
+                    {formatRelativeTime(item.updatedAt)}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => onEdit(item)}
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-blue-100 bg-white text-xs font-semibold text-[#1146A6] shadow-sm transition active:scale-[0.98] hover:bg-[#EEF4FE]"
+                >
+                  <Pencil className="h-3.5 w-3.5" />
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDelete(item)}
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-rose-100 bg-rose-50/70 text-xs font-semibold text-rose-600 shadow-sm transition active:scale-[0.98] hover:bg-rose-100"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  Delete
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop / Tablet Data Table */}
+      <div className="hidden w-full overflow-x-auto md:block">
         <table className="w-full min-w-[780px] border-collapse text-left">
           <thead>
-            <tr className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <tr className="border-b border-blue-100/70 bg-[#F5F8FE] text-[11px] font-semibold uppercase tracking-wider text-slate-500">
               <th className="px-5 py-3">Equipment Name</th>
               <th className="px-5 py-3">Type</th>
               <th className="px-5 py-3">Status</th>
@@ -174,10 +270,8 @@ export const EquipmentTable = ({
               <th className="px-5 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 text-sm">
+          <tbody className="divide-y divide-blue-50 text-sm">
             {items.map((item) => {
-              const isUpdating = updatingStatusId === item._id;
-              const config = STATUS_CONFIG[item.status];
               const visual = getTypeVisual(item.type);
 
               const highlight = highlightedRows[item._id];
@@ -192,7 +286,7 @@ export const EquipmentTable = ({
               return (
                 <tr
                   key={rowKey}
-                  className={`group transition-colors hover:bg-slate-50/90 ${flashClass}`}
+                  className={`group transition-colors hover:bg-[#F5F8FE]/80 ${flashClass}`}
                 >
                   <td className="px-5 py-3.5">
                     <div className="flex items-center gap-3">
@@ -241,32 +335,7 @@ export const EquipmentTable = ({
                   </td>
 
                   <td className="px-5 py-3.5">
-                    <div className="flex items-center gap-1.5">
-                      <StatusBadge status={item.status} />
-                      {onQuickStatusChange && (
-                        <div className="relative">
-                          <select
-                            value={item.status}
-                            disabled={isUpdating}
-                            onChange={(e) =>
-                              onQuickStatusChange(item, e.target.value)
-                            }
-                            aria-label={`Change status for ${item.name}`}
-                            title="Quick status change"
-                            className={`appearance-none rounded-md border border-transparent bg-transparent py-1 pl-1 pr-5 text-[11px] font-medium text-slate-500 opacity-60 outline-none transition hover:border-slate-200 hover:bg-white hover:opacity-100 focus:border-brand-500 focus:bg-white focus:opacity-100 focus:ring-2 ${
-                              config?.ringClass || 'focus:ring-brand-500/20'
-                            } disabled:cursor-not-allowed disabled:opacity-40`}
-                          >
-                            {EQUIPMENT_STATUSES.map((status) => (
-                              <option key={status} value={status}>
-                                {status}
-                              </option>
-                            ))}
-                          </select>
-                          <ChevronDown className="pointer-events-none absolute right-1 top-1/2 h-3 w-3 -translate-y-1/2 text-slate-400" />
-                        </div>
-                      )}
-                    </div>
+                    <StatusBadge status={item.status} />
                   </td>
 
                   <td className="whitespace-nowrap px-5 py-3.5 text-xs text-slate-600">
@@ -289,7 +358,7 @@ export const EquipmentTable = ({
                       <button
                         type="button"
                         onClick={() => onEdit(item)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 shadow-sm transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-blue-100 bg-white text-slate-500 shadow-sm transition hover:border-blue-300 hover:bg-[#EEF4FE] hover:text-[#1146A6]"
                         title={`Edit ${item.name}`}
                         aria-label={`Edit ${item.name}`}
                       >
@@ -315,7 +384,7 @@ export const EquipmentTable = ({
 
       {/* Pagination Footer */}
       {totalFilteredCount > 0 && (
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-5 py-3.5 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-blue-100/70 bg-[#F8FAFD]/60 px-5 py-3.5 sm:flex-row">
           <p className="text-xs text-slate-500">
             Showing <span className="font-semibold text-slate-800">{startIdx}</span> to{' '}
             <span className="font-semibold text-slate-800">{endIdx}</span> of{' '}
@@ -329,7 +398,7 @@ export const EquipmentTable = ({
                 type="button"
                 disabled={page <= 1}
                 onClick={() => onPageChange(page - 1)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-100 bg-white text-slate-600 transition hover:bg-[#EEF4FE] disabled:cursor-not-allowed disabled:opacity-40"
                 aria-label="Previous page"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -350,8 +419,8 @@ export const EquipmentTable = ({
                     onClick={() => onPageChange(btn)}
                     className={`flex h-8 min-w-[32px] items-center justify-center rounded-lg px-2 text-xs font-semibold transition ${
                       btn === page
-                        ? 'bg-brand-600 text-white shadow-sm'
-                        : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                        ? 'bg-gradient-to-r from-[#1146A6] to-[#1A58C9] text-white shadow-sm'
+                        : 'border border-blue-100 bg-white text-slate-600 hover:bg-[#EEF4FE] hover:text-[#1146A6]'
                     }`}
                   >
                     {btn}
@@ -363,7 +432,7 @@ export const EquipmentTable = ({
                 type="button"
                 disabled={page >= totalPages}
                 onClick={() => onPageChange(page + 1)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-100 bg-white text-slate-600 transition hover:bg-[#EEF4FE] disabled:cursor-not-allowed disabled:opacity-40"
                 aria-label="Next page"
               >
                 <ChevronRight className="h-4 w-4" />
