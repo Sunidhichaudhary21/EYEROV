@@ -1,0 +1,66 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: eyerov-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping').ok", "--quiet"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - eyerov-network
+
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: eyerov-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: mongodb://mongodb:27017/eyerov_equipment_tracker
+      JWT_SECRET: ${JWT_SECRET:-eyerov_docker_jwt_secret_change_in_production_2026}
+      JWT_EXPIRES_IN: 7d
+      COOKIE_NAME: eyerov_token
+      COOKIE_SECURE: "false"
+      CLIENT_URL: http://localhost:3000,http://localhost:5173
+      ADMIN_NAME: ${ADMIN_NAME:-EyeROV Admin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@eyerov.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-EyeROV@2026}
+      ALLOW_PUBLIC_REGISTRATION: "false"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - eyerov-network
+
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: eyerov-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - eyerov-network
+
+volumes:
+  mongo_data:
+    driver: local
+
+networks:
+  eyerov-network:
+    driver: bridge
